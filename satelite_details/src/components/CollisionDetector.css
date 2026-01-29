@@ -1,0 +1,172 @@
+.collision-detector {
+  background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+  border: 2px solid #444;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 10px 0;
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 400px;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.collision-detector h3 {
+  margin: 0 0 15px 0;
+  color: #ff6b6b;
+  font-size: 18px;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.collision-detector h4 {
+  margin: 10px 0 8px 0;
+  color: #fff;
+  font-size: 14px;
+}
+
+.collision-alerts {
+  margin-bottom: 15px;
+  background: rgba(255, 0, 0, 0.1);
+  padding: 12px;
+  border-radius: 6px;
+  border: 2px solid #ff0000;
+}
+
+.collision-item {
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 6px;
+  background: #2a1a1a;
+  border-left: 4px solid #ffaa00;
+  transition: all 0.3s ease;
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.collision-item.critical {
+  border-left-color: #ff0000;
+  background: #3a1a1a;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+  animation: redAlert 0.5s ease-in-out infinite;
+}
+
+@keyframes redAlert {
+  0%, 100% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.5); }
+  50% { box-shadow: 0 0 25px rgba(255, 0, 0, 0.8); }
+}
+
+.collision-item.warning {
+  border-left-color: #ffaa00;
+  background: #3a2a1a;
+}
+
+.collision-item:hover {
+  transform: translateX(5px);
+}
+
+.collision-names {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.collision-names .arrow {
+  color: #ff0000;
+  font-size: 20px;
+  animation: spin 0.8s infinite;
+}
+
+@keyframes spin {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg); }
+}
+
+.collision-distance {
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 4px;
+}
+
+.collision-time {
+  font-size: 12px;
+  color: #666;
+}
+
+.safe {
+  color: #00ff00;
+  font-weight: bold;
+  margin: 10px 0;
+  padding: 10px;
+  background: rgba(0, 255, 0, 0.1);
+  border-radius: 4px;
+  border-left: 4px solid #00ff00;
+}
+
+.closest-satellites {
+  background: #1a1a2a;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  margin-top: 15px;
+}
+
+.closest-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  margin: 6px 0;
+  background: #252535;
+  border-radius: 4px;
+  font-size: 12px;
+  border-left: 3px solid #ff6b6b;
+}
+
+.distance-badge {
+  background: #00aaff;
+  color: #000;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: bold;
+}
+
+/* Scrollbar styling */
+.collision-detector::-webkit-scrollbar {
+  width: 8px;
+}
+
+.collision-detector::-webkit-scrollbar-track {
+  background: #1e1e1e;
+  border-radius: 4px;
+}
+
+.collision-detector::-webkit-scrollbar-thumb {
+  background: #ff6b6b;
+  border-radius: 4px;
+}
+
+.collision-detector::-webkit-scrollbar-thumb:hover {
+  background: #ff8888;
+}
